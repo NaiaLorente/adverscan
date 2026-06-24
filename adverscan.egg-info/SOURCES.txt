@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+adverscan/__init__.py
+adverscan/attacks.py
+adverscan/evaluator.py
+adverscan/report.py
+adverscan.egg-info/PKG-INFO
+adverscan.egg-info/SOURCES.txt
+adverscan.egg-info/dependency_links.txt
+adverscan.egg-info/requires.txt
+adverscan.egg-info/top_level.txt
+tests/test_attacks.py
+tests/test_evaluator.py
