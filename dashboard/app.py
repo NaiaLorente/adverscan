@@ -7,7 +7,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import plotly.graph_objects as go
-import plotly.express as px
+
 import streamlit as st
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader, Subset
@@ -217,7 +217,8 @@ with tab_examples:
                 clean = np.clip(ex["clean"], 0, 1)
                 adv   = np.clip(ex["adv"],   0, 1)
                 if clean.shape[0] == 1:
-                    clean = clean[0]; adv = adv[0]
+                    clean = clean[0]
+                    adv = adv[0]
                 else:
                     clean = np.transpose(clean, (1, 2, 0))
                     adv   = np.transpose(adv,   (1, 2, 0))

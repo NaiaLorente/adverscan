@@ -7,7 +7,6 @@ and returns a RobustnessReport with a 0–100 score.
 
 from __future__ import annotations
 
-import time
 import numpy as np
 import torch
 import torch.nn as nn
@@ -82,12 +81,12 @@ class RobustnessReport:
 
     def summary(self) -> str:
         lines = [
-            f"╔══ AdverScan Robustness Report ════════════════════════╗",
+            "╔══ AdverScan Robustness Report ════════════════════════╗",
             f"  Model    : {self.model_name}",
             f"  Dataset  : {self.dataset_name}  ({self.n_samples} samples)",
             f"  Clean acc: {self.clean_accuracy:.2%}",
             f"  Score    : {self.robustness_score}/100  [{self.overall_verdict}]",
-            f"╚═══════════════════════════════════════════════════════╝",
+            "╚═══════════════════════════════════════════════════════╝",
         ]
         for attack, worst_acc in self.attack_summary.items():
             drop = self.clean_accuracy - worst_acc

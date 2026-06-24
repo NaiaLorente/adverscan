@@ -137,7 +137,6 @@ def deepfool(
     Operates sample-by-sample (slower but exact).
     Returns perturbations clipped to [0, 1].
     """
-    device = x.device
     x_adv_all = []
 
     for i in range(x.shape[0]):

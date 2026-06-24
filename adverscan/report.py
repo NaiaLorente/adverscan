@@ -1,7 +1,9 @@
 """Self-contained HTML report renderer for AdverScan."""
 
 from __future__ import annotations
-import base64, io, numpy as np
+import base64
+import io
+import numpy as np
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -72,7 +74,6 @@ def _example_cards(examples: list[dict]) -> str:
 def _robustness_chart_js(results) -> str:
     """Inline JS canvas chart — no CDN."""
     attacks = list(dict.fromkeys(r.attack for r in results))
-    colors  = {"FGSM": "#4f8ef7", "PGD": "#e74c3c", "DeepFool": "#f39c12"}
     series  = {}
     for a in attacks:
         pts = sorted([(r.epsilon, r.accuracy) for r in results if r.attack == a])
