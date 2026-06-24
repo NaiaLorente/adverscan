@@ -7,17 +7,27 @@ from adverscan import RobustnessEvaluator
 
 
 class ConstantModel(nn.Module):
-    """Always predicts class 0 regardless of input."""
+    """Always predicts class 0 regardless of input (uses x so grad graph exists)."""
+    def __init__(self):
+        super().__init__()
+        self.proj = nn.Linear(64, 3)
+
     def forward(self, x):
-        out = torch.zeros(x.shape[0], 3)
-        out[:, 0] = 10.0   # very confident class 0
-        return out
+        flat = x.view(x.shape[0], -1)        # (N, 64)
+        out = self.proj(flat) * 0            # zero contribution keeps prediction constant
+        bias = torch.zeros(x.shape[0], 3, device=x.device)
+        bias[:, 0] = 10.0
+        return out + bias
 
 
 class RandomModel(nn.Module):
-    """Random logits — nearly useless model."""
+    """Random logits via a linear layer so gradients flow."""
+    def __init__(self):
+        super().__init__()
+        self.proj = nn.Linear(64, 3)
+
     def forward(self, x):
-        return torch.randn(x.shape[0], 3)
+        return self.proj(x.view(x.shape[0], -1))
 
 
 def _make_loader(n=100, n_classes=3):
